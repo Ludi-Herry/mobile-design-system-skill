@@ -22,11 +22,11 @@ tags: [mobile, ios, android, design-system, touch, safe-area, bottom-sheet]
         │
 [步骤 3: 架构骨架] ──► 从五大移动端页面骨架精准选型，删除多余文案让布局自解释 (references/06)
         │
-[步骤 4: 触控与键盘] ──► 锁定 44/48dp 最小热区，精准配置 inputmode 与按钮 6 态/Loading 防重锁
+[步骤 4: 触控与键盘] ──► 锁定 44/48dp 最小热区，输入框 ≥16px 防缩放、inputmode 与按钮 6 态/Loading 防重锁
         │
 [步骤 5: 浮层与手势] ──► 采用底部半屏抽屉 (Bottom Sheet) 三分屏，锁死底层 body 滚动穿透
         │
-[步骤 6: 闭环走查] ──► 运行 28 项移动端交付硬门禁与踩坑自查 (references/07)
+[步骤 6: 闭环走查] ──► 运行 34 项移动端交付硬门禁与踩坑自查 (references/07)
 ```
 
 ---
@@ -62,6 +62,12 @@ tags: [mobile, ios, android, design-system, touch, safe-area, bottom-sheet]
    - **按钮完整状态与选座视角预览**：确保按压实感、**Loading 转圈并锁死防重复付款**、Focus-visible 聚焦环齐全；选座/订房等空间决策场景提供真实视角即时预览；
    - **AI 协作防死循环协议（AX）**：外置 Design Token 与现成模板组装，单窗口修改超 5 轮跑偏立即开新窗并只喂最小充分切片。
 
+7. **移动端 Web 原生感三防坑、6 大高频组件与视觉/表单精微门禁（EP25/27/28/29/32/33）**：
+   - **iOS Web 原生感三防坑（EP33）**：表单输入框字号必须 **$\ge 16\text{px}$**（防 iOS WebKit 自动放大且不回缩），**严禁**写 `user-scalable=no` / `maximum-scale=1` 锁死缩放（违反 WCAG 至少 2× 缩放）；设置 `html { -webkit-tap-highlight-color: transparent; }` 消除点按闪灰块并**补齐自定义 `:active` 按压态**（`:hover` 包进 `@media (hover: hover)`）；`viewport-fit=cover` 全面屏下所有贴底栏必加 `env(safe-area-inset-bottom)` 避让小白条。
+   - **移动端 6 大标准组件规约（EP32）**：整页加载用 **Skeleton 骨架屏**（局部单模块用转圈、`< 1s` 不显示 loading、`> 10s` 用进度条）；**Pull to Refresh 下拉刷新**应优先自动定时更新而非强迫用户每次手拉；顶部同层级横滑切用 **Tabs**、底部顶层大板块切换用 **Tab Bar**（跨顶层板块时常驻可见防迷路）；**Page Control 页面指示器**圆点 **$\le 10$ 个**；**Empty State 空状态**严禁一片空白，必给说明与第一步引导按钮。
+   - **Switch / Checkbox / Radio 三分法（EP25）**：拨即生效用 **Switch**（严禁混入需点“保存”的长表单，标签写开启态正向陈述禁问句）；多选与单项同意协议用 **Checkbox**（默认不勾、点文字联动勾选、支持半选 `indeterminate`）；2+ 互斥项用 **Radio**（必设默认项，允许不选则显式加“不需要”）。
+   - **光学居中、深色模式四铁律与浮层阴影四参数（EP27/28/29）**：播放三角按重心右移约 $w/6$、圆方混排圆形过冲、按钮文字用 `text-box: trim-both cap alphabetic`；深色模式深灰底代纯黑、层级越靠前越亮（对齐 iOS `base` / `elevated`）、语义色单独配暗版（$\ge 4.5:1$）、白底商品图适度压暗；浮层阴影统一顶部单光源（`X=0, Y>0`）、`Blur > Y`、`Spread ≤ 0`、单层黑不透明度 $\le 20\%$ 或底色降明度。
+
 ---
 
 ## 深度参考规范库导航 (References Index)
@@ -81,7 +87,7 @@ tags: [mobile, ios, android, design-system, touch, safe-area, bottom-sheet]
 - **核心页面原型与信息流**：[06-mobile-archetypes-and-feed-lists.md](./references/06-mobile-archetypes-and-feed-lists.md)
   - 信息流列表下拉刷新与触底加载、虚拟滚动性能、图片 1:1/4:3/16:9 三段式裁切法则、选座真实视角预览 (EP23)。
 - **踩坑避坑地图与自查清单**：[07-mobile-pitfalls-and-audit-checklist.md](./references/07-mobile-pitfalls-and-audit-checklist.md)
-  - 10 大生产实战踩坑地图、28 项移动端交付硬门禁走查表。
+  - 16 大生产实战踩坑地图、34 项移动端交付硬门禁走查表。
 
 ---
 

@@ -116,6 +116,50 @@ def audit_file(file_path: Path):
                 "code_snippet": line.strip()[:80]
             })
 
+        # 9. 检查 viewport 禁用缩放（违反 EP33 与 WCAG 至少 2x 缩放标准）
+        if re.search(r'(?:user-scalable\s*=\s*(?:no|0)|maximum-scale\s*=\s*1(?:\.0+)?\b)', line, re.IGNORECASE):
+            violations.append({
+                "id": "MOB-009",
+                "line": idx,
+                "rule": "viewport 禁止用户缩放（违反 EP33 与 WCAG 无障碍标准）",
+                "severity": "ERROR",
+                "message": "检测到通过 user-scalable=no 或 maximum-scale=1 锁死页面缩放。请改用输入框 font-size >= 16px 防止 iOS 聚焦放大，切勿破坏低视力人群缩放权限。",
+                "code_snippet": line.strip()[:80]
+            })
+
+        # 10. 检查移动端输入框字号小于 16px（触发 iOS WebKit 自动放大整页）
+        if re.search(r'<(?:input|textarea|select)\b', line, re.IGNORECASE) and re.search(r'(?:\btext-(?:xs|sm)\b|\btext-\[1[0-5]px\]|font-size\s*:\s*1[0-5]px)', line, re.IGNORECASE):
+            violations.append({
+                "id": "MOB-010",
+                "line": idx,
+                "rule": "移动端输入框字号小于 16px（触发 iOS 聚焦整页放大 · EP33）",
+                "severity": "WARNING",
+                "message": "检测到输入框字号小于 16px（如 text-sm/14px）。iOS WebKit 会在聚焦时自动放大整页且失焦不自动回缩，请将输入框字号设为 >= 16px（text-base）。",
+                "code_snippet": line.strip()[:80]
+            })
+
+        # 11. 检查深色模式裸用纯黑背景（违反 EP28 深色模式四铁律）
+        if re.search(r'\bdark:bg-(?:black|\[#000(?:000)?\])\b', line, re.IGNORECASE):
+            violations.append({
+                "id": "MOB-011",
+                "line": idx,
+                "rule": "深色模式裸用纯黑背景（违反 EP28 深色模式四铁律）",
+                "severity": "WARNING",
+                "message": "检测到深色模式使用了纯黑背景(#000000)。应改用深灰底色，并按“背景 < 卡片 < 抽屉”越靠前越亮拉开层级。",
+                "code_snippet": line.strip()[:80]
+            })
+
+        # 12. 检查四周高浓度纯黑“脏手印”阴影（违反 EP29 阴影四参数规范）
+        if re.search(r'(?:box-shadow\s*:\s*0(?:px)?\s+0(?:px)?\s+\d+px[^;]*?rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0?\.[3-9]|shadow-\[0_0_\d+px[^]]*?rgba\(0,0,0,0?\.[3-9])', line, re.IGNORECASE):
+            violations.append({
+                "id": "MOB-012",
+                "line": idx,
+                "rule": "四周高浓度纯黑“脏手印”阴影（违反 EP29 阴影四参数规范）",
+                "severity": "WARNING",
+                "message": "检测到四周均匀偏移(0 0)且高不透明度(>=30%)纯黑阴影。阴影应统一单光源方向、Blur>偏移、Spread<=0、单层不透明度<=20%或用背景色调深。",
+                "code_snippet": line.strip()[:80]
+            })
+
     return violations
 
 def main():
