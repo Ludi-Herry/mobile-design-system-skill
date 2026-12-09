@@ -66,7 +66,7 @@
 }
 
 /* 底部常驻悬浮按钮 (Fixed CTA Button) 避让 */
-/* 注意（EP33）：viewport-fit=cover 铺满整屏后，贴底栏必与 Home Indicator 重叠；
+/* 注意（输入框专题）：viewport-fit=cover 铺满整屏后，贴底栏必与 Home Indicator 重叠；
    safe-area-inset 只是硬件避让量，必须与原有内容边距叠加（calc），不可替代 margin/padding */
 .fixed-bottom-cta {
   position: fixed;

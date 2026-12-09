@@ -22,11 +22,11 @@ tags: [mobile, ios, android, design-system, touch, safe-area, bottom-sheet]
         │
 [步骤 3: 架构骨架] ──► 从五大移动端页面骨架精准选型，删除多余文案让布局自解释 (references/06)
         │
-[步骤 4: 触控与键盘] ──► 锁定 44/48dp 最小热区，输入框 ≥16px 防缩放、inputmode 与按钮 6 态/Loading 防重锁
+[步骤 4: 触控与键盘] ──► 锁定 44/48dp 最小热区，输入框 ≥16px 防缩放、inputmode 与右下角 enterkeyhint、按钮 6 态/Loading 防重锁
         │
 [步骤 5: 浮层与手势] ──► 采用底部半屏抽屉 (Bottom Sheet) 三分屏，锁死底层 body 滚动穿透
         │
-[步骤 6: 闭环走查] ──► 运行 34 项移动端交付硬门禁与踩坑自查 (references/07)
+[步骤 6: 闭环走查] ──► 运行 40 项移动端交付硬门禁与踩坑自查 (references/07)
 ```
 
 ---
@@ -62,11 +62,19 @@ tags: [mobile, ios, android, design-system, touch, safe-area, bottom-sheet]
    - **按钮完整状态与选座视角预览**：确保按压实感、**Loading 转圈并锁死防重复付款**、Focus-visible 聚焦环齐全；选座/订房等空间决策场景提供真实视角即时预览；
    - **AI 协作防死循环协议（AX）**：外置 Design Token 与现成模板组装，单窗口修改超 5 轮跑偏立即开新窗并只喂最小充分切片。
 
-7. **移动端 Web 原生感三防坑、6 大高频组件与视觉/表单精微门禁（EP25/27/28/29/32/33）**：
-   - **iOS Web 原生感三防坑（EP33）**：表单输入框字号必须 **$\ge 16\text{px}$**（防 iOS WebKit 自动放大且不回缩），**严禁**写 `user-scalable=no` / `maximum-scale=1` 锁死缩放（违反 WCAG 至少 2× 缩放）；设置 `html { -webkit-tap-highlight-color: transparent; }` 消除点按闪灰块并**补齐自定义 `:active` 按压态**（`:hover` 包进 `@media (hover: hover)`）；`viewport-fit=cover` 全面屏下所有贴底栏必加 `env(safe-area-inset-bottom)` 避让小白条。
+7. **移动端 Web 原生感三防坑、6 大高频组件与视觉/表单精微门禁（EP25/27/28/29/32 与输入框专题）**：
+   - **iOS Web 原生感三防坑（输入框专题）**：表单输入框字号必须 **$\ge 16\text{px}$**（防 iOS WebKit 自动放大且不回缩），**严禁**写 `user-scalable=no` / `maximum-scale=1` 锁死缩放（违反 WCAG 至少 2× 缩放）；设置 `html { -webkit-tap-highlight-color: transparent; }` 消除点按闪灰块并**补齐自定义 `:active` 按压态**（`:hover` 包进 `@media (hover: hover)`）；`viewport-fit=cover` 全面屏下所有贴底栏必加 `env(safe-area-inset-bottom)` 避让小白条。
    - **移动端 6 大标准组件规约（EP32）**：整页加载用 **Skeleton 骨架屏**（局部单模块用转圈、`< 1s` 不显示 loading、`> 10s` 用进度条）；**Pull to Refresh 下拉刷新**应优先自动定时更新而非强迫用户每次手拉；顶部同层级横滑切用 **Tabs**、底部顶层大板块切换用 **Tab Bar**（跨顶层板块时常驻可见防迷路）；**Page Control 页面指示器**圆点 **$\le 10$ 个**；**Empty State 空状态**严禁一片空白，必给说明与第一步引导按钮。
    - **Switch / Checkbox / Radio 三分法（EP25）**：拨即生效用 **Switch**（严禁混入需点“保存”的长表单，标签写开启态正向陈述禁问句）；多选与单项同意协议用 **Checkbox**（默认不勾、点文字联动勾选、支持半选 `indeterminate`）；2+ 互斥项用 **Radio**（必设默认项，允许不选则显式加“不需要”）。
    - **光学居中、深色模式四铁律与浮层阴影四参数（EP27/28/29）**：播放三角按重心右移约 $w/6$、圆方混排圆形过冲、按钮文字用 `text-box: trim-both cap alphabetic`；深色模式深灰底代纯黑、层级越靠前越亮（对齐 iOS `base` / `elevated`）、语义色单独配暗版（$\ge 4.5:1$）、白底商品图适度压暗；浮层阴影统一顶部单光源（`X=0, Y>0`）、`Blur > Y`、`Spread ≤ 0`、单层黑不透明度 $\le 20\%$ 或底色降明度。
+
+8. **液态玻璃分层、键盘右下角键、微信 4 零件与摇一摇防误触（EP33/34/36/37）**：
+   - **液态玻璃只放控件与导航层（EP37）**：界面分两层，下层是内容（照片、文字、卡片），上层是可操作的控件与导航（Tab Bar、工具栏、浮动按钮）。Apple HIG 写明内容层不用液态玻璃，并要求克制使用、只给最重要的几个功能元素。玻璃的作用是分层，看到玻璃就知道这层能点；内容也铺玻璃，哪层能点就分不清了。AI 常见的“模糊 + 白边铺满每张卡片”其实是毛玻璃，正好踩了这条。例外：开关和滑杆只在按住拖动时短暂变成玻璃，松手恢复。
+   - **透，也要看得清（EP37）**：底栏这类小元素随底下内容自动变深或变浅，保证图标一直可读；尊重系统透明度设置（iOS 26.1 起可在设置里切“透明 / 着色”）。Web 端玻璃只用于底栏与浮层，并为 `prefers-reduced-transparency: reduce` 提供实底回退（浏览器支持有限，按渐进增强处理）。
+   - **底栏缩小不是藏起来（EP37）**：HIG 只给带附件（如音乐的 MiniPlayer）的 Tab Bar 下滑缩小的选项，附件并入同一行，点 Tab 或滚回顶部恢复；缩小后底栏仍可见，与“顶层板块 Tab Bar 常驻”不冲突，不要扩大成所有页面下滑就隐藏底栏。
+   - **键盘右下角键与键盘类型（EP36）**：右下角键由页面指定，是“按下去会发生什么”的预告。Web 用 `enterkeyhint`（7 个值：`enter` / `done` / `go` / `next` / `previous` / `search` / `send`），iOS 原生用 `UIReturnKeyType`（12 种），Android 原生用 `EditorInfo.IME_ACTION_*`；显示文字还是图标由键盘决定。登录页手机号框 `next`、最后一个框 `go`，聊天 `send`，搜索框 `search`；严禁每个框都是“换行”、按下去毫无反应。`inputmode` 只决定弹哪种键盘、不做校验。验证码用 `type="text"` + `inputmode="numeric"` + `autocomplete="one-time-code"`，**禁用 `type="number"`**（可能出现加减按钮、吞掉开头的 0）。
+   - **微信 4 个高频零件（EP33）**：**Typing Indicator 输入状态提示**（对方打字时显示，无人打字时不显示，状态通常双向可见）；**Context Menu 上下文菜单**（长按弹出，只放与该项相关的操作；平时藏着不可发现，常用操作在界面别处也要能找到）；**Index 索引**（长列表右侧字母竖排，点字母跳到该组；有索引的列表行尾不再放披露箭头等控件，两样挤在右边容易点错）；**小程序胶囊按钮**（每页右上角固定存在，开发者只能选深色或浅色，页面要为它让出位置，旁边按钮不能和它抢点击）。
+   - **传感器触发防误触（EP34）**：摇一摇等动作触发要留足余量。团体标准 `T/TAF 078.7—2022` 与网安标委实践指南 `TC260-PG-20256A` 给出参考值：加速度 $\ge 15\,\text{m/s}^2$（手机平放静止时加速度计读数已约 $9.81\,\text{m/s}^2$，须扣除重力）、双向转动 $\ge 35°$、操作时间 $\ge 3\,\text{s}$；设置页提供关闭入口，关闭后不再触发；跳过按钮不缩在角落；不把走路、乘车的抖动算成一次确认点击。
 
 ---
 
@@ -79,15 +87,15 @@ tags: [mobile, ios, android, design-system, touch, safe-area, bottom-sheet]
 - **跨平台范式对比**：[02-ios-vs-android-design-paradigms.md](./references/02-ios-vs-android-design-paradigms.md)
   - iOS NavigationBar vs Android TopAppBar、大标题模式折叠、FAB 边界、预测性返回手势、内购与支付合规。
 - **导航与手势系统**：[03-mobile-navigation-and-gestures.md](./references/03-mobile-navigation-and-gestures.md)
-  - 3-5 槽位 TabBar、分段控制器 vs 横滑 Tab、触控 1:1 跟手零延迟、离手动量衰减、橡皮筋阻尼曲线公式。
+  - 3-5 槽位 TabBar、分段控制器 vs 横滑 Tab、触控 1:1 跟手零延迟、离手动量衰减、橡皮筋阻尼曲线公式、液态玻璃底栏分层与缩小规则 (EP37)、通讯录索引与小程序胶囊避让 (EP33)。
 - **触控输入与软键盘**：[04-touch-inputs-and-soft-keyboard.md](./references/04-touch-inputs-and-soft-keyboard.md)
-  - 软键盘顶起防遮挡、6 大输入类型精准映射、三种键盘收起行为、单屏表单轻量化。
+  - 软键盘顶起防遮挡、6 大输入类型精准映射、三种键盘收起行为、单屏表单轻量化、右下角键 enterkeyhint 与验证码防坑 (EP36)、传感器触发防误触阈值 (EP34)。
 - **浮层系统与底部抽屉**：[05-mobile-overlays-and-bottom-sheet.md](./references/05-mobile-overlays-and-bottom-sheet.md)
-  - 底部动作表单 (ActionSheet)、三分屏抽屉 (30%/60%/80%)、Body 滚动穿透彻底锁死、点击穿透防范。
+  - 底部动作表单 (ActionSheet)、三分屏抽屉 (30%/60%/80%)、Body 滚动穿透彻底锁死、点击穿透防范、长按上下文菜单 (EP33)。
 - **核心页面原型与信息流**：[06-mobile-archetypes-and-feed-lists.md](./references/06-mobile-archetypes-and-feed-lists.md)
-  - 信息流列表下拉刷新与触底加载、虚拟滚动性能、图片 1:1/4:3/16:9 三段式裁切法则、选座真实视角预览 (EP23)。
+  - 信息流列表下拉刷新与触底加载、虚拟滚动性能、图片 1:1/4:3/16:9 三段式裁切法则、选座真实视角预览 (EP23)、聊天页输入状态提示 (EP33)。
 - **踩坑避坑地图与自查清单**：[07-mobile-pitfalls-and-audit-checklist.md](./references/07-mobile-pitfalls-and-audit-checklist.md)
-  - 16 大生产实战踩坑地图、34 项移动端交付硬门禁走查表。
+  - 20 大生产实战踩坑地图、40 项移动端交付硬门禁走查表。
 
 ---
 

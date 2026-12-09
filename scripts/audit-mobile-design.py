@@ -116,12 +116,12 @@ def audit_file(file_path: Path):
                 "code_snippet": line.strip()[:80]
             })
 
-        # 9. 检查 viewport 禁用缩放（违反 EP33 与 WCAG 至少 2x 缩放标准）
+        # 9. 检查 viewport 禁用缩放（违反 输入框专题 与 WCAG 至少 2x 缩放标准）
         if re.search(r'(?:user-scalable\s*=\s*(?:no|0)|maximum-scale\s*=\s*1(?:\.0+)?\b)', line, re.IGNORECASE):
             violations.append({
                 "id": "MOB-009",
                 "line": idx,
-                "rule": "viewport 禁止用户缩放（违反 EP33 与 WCAG 无障碍标准）",
+                "rule": "viewport 禁止用户缩放（违反 输入框专题 与 WCAG 无障碍标准）",
                 "severity": "ERROR",
                 "message": "检测到通过 user-scalable=no 或 maximum-scale=1 锁死页面缩放。请改用输入框 font-size >= 16px 防止 iOS 聚焦放大，切勿破坏低视力人群缩放权限。",
                 "code_snippet": line.strip()[:80]
@@ -132,7 +132,7 @@ def audit_file(file_path: Path):
             violations.append({
                 "id": "MOB-010",
                 "line": idx,
-                "rule": "移动端输入框字号小于 16px（触发 iOS 聚焦整页放大 · EP33）",
+                "rule": "移动端输入框字号小于 16px（触发 iOS 聚焦整页放大 · 输入框专题）",
                 "severity": "WARNING",
                 "message": "检测到输入框字号小于 16px（如 text-sm/14px）。iOS WebKit 会在聚焦时自动放大整页且失焦不自动回缩，请将输入框字号设为 >= 16px（text-base）。",
                 "code_snippet": line.strip()[:80]
@@ -157,6 +157,28 @@ def audit_file(file_path: Path):
                 "rule": "四周高浓度纯黑“脏手印”阴影（违反 EP29 阴影四参数规范）",
                 "severity": "WARNING",
                 "message": "检测到四周均匀偏移(0 0)且高不透明度(>=30%)纯黑阴影。阴影应统一单光源方向、Blur>偏移、Spread<=0、单层不透明度<=20%或用背景色调深。",
+                "code_snippet": line.strip()[:80]
+            })
+
+        # 13. 检查验证码/编号类输入框使用 type="number"（EP36：可能出现加减按钮、吞掉开头的 0）
+        if re.search(r'<input\b[^>]*\btype\s*=\s*["\']number["\']', line, re.IGNORECASE) and re.search(r'(?:one-time-code|otp|verif|captcha|sms|code|验证码|工号|邮编)', line, re.IGNORECASE):
+            violations.append({
+                "id": "MOB-013",
+                "line": idx,
+                "rule": "验证码 / 数字串输入框使用 type=\"number\"（EP36）",
+                "severity": "WARNING",
+                "message": "验证码、工号、邮编等数字串请改用 type=\"text\" + inputmode=\"numeric\"，验证码再加 autocomplete=\"one-time-code\"。type=\"number\" 可能出现加减按钮并吞掉开头的 0。",
+                "code_snippet": line.strip()[:80]
+            })
+
+        # 14. 检查内容卡片铺毛玻璃（EP37：玻璃只给导航与浮层，内容层保持纯平）
+        if re.search(r'(?:backdrop-blur|backdrop-filter)', line, re.IGNORECASE) and re.search(r'(?:\bcard\b|Card\b|-card\b|card-|卡片)', line):
+            violations.append({
+                "id": "MOB-014",
+                "line": idx,
+                "rule": "内容卡片使用玻璃 / 模糊背景（违反 EP37 液态玻璃分层）",
+                "severity": "WARNING",
+                "message": "检测到卡片上使用 backdrop-filter / backdrop-blur。玻璃只用于 Tab Bar、工具栏与浮层，内容卡片保持纯平；否则用户分不清哪层能点。",
                 "code_snippet": line.strip()[:80]
             })
 

@@ -66,10 +66,16 @@
 - **Design Token 与 4px 对称间距**：全局圆角变量 + 连续圆角（Squircle）+ 4px 栅格与嵌套对称内边距；
 - **按钮 Loading 防重锁与选座真实预览**：按钮必须完整覆盖按下物理实感、Loading 转圈锁死防重复付款与键盘聚焦环；选座/订房等空间决策场景提供所见即所得真实视角即时预览。
 
-### 8. 移动 Web 原生感三防坑、高频 6 组件与视觉/表单精微门禁 (EP25/27/28/29/32/33)
-- **iOS Web 原生感三防坑（EP33）**：输入框字号硬门禁 $\ge 16\text{px}$（杜绝聚焦整页自动放大且不回缩），严禁写 `user-scalable=no` / `maximum-scale=1` 破坏 WCAG 缩放；用 `-webkit-tap-highlight-color: transparent` 消除点击闪灰并补齐 `:active` 按压态；全面屏贴底栏必加 `env(safe-area-inset-bottom)`；
+### 8. 移动 Web 原生感三防坑、高频 6 组件与视觉/表单精微门禁 (EP25/27/28/29/32 与输入框专题)
+- **iOS Web 原生感三防坑（输入框专题）**：输入框字号硬门禁 $\ge 16\text{px}$（杜绝聚焦整页自动放大且不回缩），严禁写 `user-scalable=no` / `maximum-scale=1` 破坏 WCAG 缩放；用 `-webkit-tap-highlight-color: transparent` 消除点击闪灰并补齐 `:active` 按压态；全面屏贴底栏必加 `env(safe-area-inset-bottom)`；
 - **移动端 6 大高频标准组件（EP32）**：明确 **Skeleton 骨架屏**（整页用骨架屏、局部用转圈、`<1s` 无 loading、`>10s` 进度条）、**Pull to Refresh**（优先自动定时更新）、**Tabs vs Tab Bar**（顶层板块切换常驻可见）、**Page Control**（圆点 $\le 10$）与 **Empty State**（禁纯白留空，必给说明+第一步按钮）；
 - **表单控件三分法与光学/深色/阴影四铁律（EP25/27/28/29）**：Switch/Checkbox/Radio 完整语义与半选/默认项；播放三角重心居中、圆方过冲与 `text-box` 裁切；深色模式深灰底、iOS `base`/`elevated` 越靠前越亮、语义色暗版 $\ge 4.5:1$、白底商品图压暗；浮层阴影统一顶部单光源四参数。
+
+### 9. 液态玻璃分层、键盘右下角键、微信 4 零件与摇一摇防误触 (EP33/34/36/37)
+- **液态玻璃只放控件与导航层（EP37）**：内容层（照片、文字、卡片）保持纯平，玻璃只给 Tab Bar、工具栏与浮层；底栏随底下内容自动变深变浅保证图标可读，尊重系统透明度设置；带附件的 Tab Bar 下滑可缩小但仍可见；“模糊 + 白边铺满卡片”是毛玻璃滥用；
+- **键盘右下角键（EP36）**：`enterkeyhint` 7 个值预告按键动作（登录页 `next` → `go`、聊天 `send`、搜索 `search`），`inputmode` 只管键盘类型不做校验，验证码 `text + numeric + one-time-code`，禁用 `type="number"`；
+- **微信 4 个高频零件（EP33）**：输入状态提示、长按上下文菜单（常用操作别处也能找到）、通讯录字母索引（行尾不放箭头）、小程序胶囊按钮（页面让位）；
+- **传感器触发防误触（EP34）**：摇一摇参考值加速度 $\ge 15\,\text{m/s}^2$（扣除重力）、双向转动 $\ge 35°$、操作 $\ge 3\,\text{s}$，设置页可关闭。
 
 ---
 
@@ -91,7 +97,7 @@ mobile-design-system-skill/
 │   ├── 04-touch-inputs-and-soft-keyboard.md     # 软键盘防遮挡、inputmode精准映射、单屏表单轻量化
 │   ├── 05-mobile-overlays-and-bottom-sheet.md   # 底部抽屉三分屏、底层Body滚动锁死、防误触丢失
 │   ├── 06-mobile-archetypes-and-feed-lists.md   # 信息流列表下拉刷新触底加载、虚拟滚动、图片三段式裁切
-│   └── 07-mobile-pitfalls-and-audit-checklist.md # 16大实战踩坑地图与34项交付自查硬门禁
+│   └── 07-mobile-pitfalls-and-audit-checklist.md # 20大实战踩坑地图与40项交付自查硬门禁
 │
 ├── templates/                        # 工业级开箱即用代码实战模板
 │   ├── mobile-feed-list-template.tsx            # 下拉刷新 + 触底加载 + 16:9 裁切 + 44pt 触控流
