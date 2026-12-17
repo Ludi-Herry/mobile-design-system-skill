@@ -77,6 +77,12 @@
 - **微信 4 个高频零件（EP33）**：输入状态提示、长按上下文菜单（常用操作别处也能找到）、通讯录字母索引（行尾不放箭头）、小程序胶囊按钮（页面让位）；
 - **传感器触发防误触（EP34）**：摇一摇参考值加速度 $\ge 15\,\text{m/s}^2$（扣除重力）、双向转动 $\ge 35°$、操作 $\ge 3\,\text{s}$，设置页可关闭。
 
+### 10. 亲密性与截断格式化、对话输入框与人机验证 (EP38/39 · 社区排版词汇)
+- **排版词汇补齐（社区）**：亲密性、键值对齐、多行与中间截断、相对时间、卡号分段、双列卡片底对齐、标签 `+N`、头像叠排；
+- **对话输入框（EP39）**：长高到上限后框内滚动、发送键原地变停止键、草稿按会话保留含附件；
+- **人机验证按风险分级（EP38）**：默认无感验证，风险高才弹滑块，失败原地换题。
+- 每次更新按 [`docs/update-standard.md`](docs/update-standard.md) 收录与去重。
+
 ---
 
 ## 仓库结构 (Repository Structure)
@@ -97,7 +103,7 @@ mobile-design-system-skill/
 │   ├── 04-touch-inputs-and-soft-keyboard.md     # 软键盘防遮挡、inputmode精准映射、单屏表单轻量化
 │   ├── 05-mobile-overlays-and-bottom-sheet.md   # 底部抽屉三分屏、底层Body滚动锁死、防误触丢失
 │   ├── 06-mobile-archetypes-and-feed-lists.md   # 信息流列表下拉刷新触底加载、虚拟滚动、图片三段式裁切
-│   └── 07-mobile-pitfalls-and-audit-checklist.md # 20大实战踩坑地图与40项交付自查硬门禁
+│   └── 07-mobile-pitfalls-and-audit-checklist.md # 20大实战踩坑地图与45项交付自查硬门禁
 │
 ├── templates/                        # 工业级开箱即用代码实战模板
 │   ├── mobile-feed-list-template.tsx            # 下拉刷新 + 触底加载 + 16:9 裁切 + 44pt 触控流

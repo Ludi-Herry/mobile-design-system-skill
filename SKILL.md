@@ -26,7 +26,7 @@ tags: [mobile, ios, android, design-system, touch, safe-area, bottom-sheet]
         │
 [步骤 5: 浮层与手势] ──► 采用底部半屏抽屉 (Bottom Sheet) 三分屏，锁死底层 body 滚动穿透
         │
-[步骤 6: 闭环走查] ──► 运行 40 项移动端交付硬门禁与踩坑自查 (references/07)
+[步骤 6: 闭环走查] ──► 运行 45 项移动端交付硬门禁与踩坑自查 (references/07)
 ```
 
 ---
@@ -76,6 +76,13 @@ tags: [mobile, ios, android, design-system, touch, safe-area, bottom-sheet]
    - **微信 4 个高频零件（EP33）**：**Typing Indicator 输入状态提示**（对方打字时显示，无人打字时不显示，状态通常双向可见）；**Context Menu 上下文菜单**（长按弹出，只放与该项相关的操作；平时藏着不可发现，常用操作在界面别处也要能找到）；**Index 索引**（长列表右侧字母竖排，点字母跳到该组；有索引的列表行尾不再放披露箭头等控件，两样挤在右边容易点错）；**小程序胶囊按钮**（每页右上角固定存在，开发者只能选深色或浅色，页面要为它让出位置，旁边按钮不能和它抢点击）。
    - **传感器触发防误触（EP34）**：摇一摇等动作触发要留足余量。团体标准 `T/TAF 078.7—2022` 与网安标委实践指南 `TC260-PG-20256A` 给出参考值：加速度 $\ge 15\,\text{m/s}^2$（手机平放静止时加速度计读数已约 $9.81\,\text{m/s}^2$，须扣除重力）、双向转动 $\ge 35°$、操作时间 $\ge 3\,\text{s}$；设置页提供关闭入口，关闭后不再触发；跳过按钮不缩在角落；不把走路、乘车的抖动算成一次确认点击。
 
+9. **亲密性与截断格式化、对话输入框、人机验证（EP38/39 · 社区排版词汇）**：
+   - **亲密性与键值对齐（社区）**：同组元素间距小于组与组之间（如组内 8px、组间 24px），靠间距分组，不靠到处加分割线；详情页键值行同组标签列宽一致，值统一左对齐或右对齐。
+   - **截断与时间数字（社区）**：卡片摘要超 2 行 `line-clamp` 收省略号；文件名中间截断保留扩展名；动态和消息用相对时间（`5 分钟前`），超过 7 天显示日期，长按或进详情看完整时间；卡号、手机号输入每 4 位（手机号 3-4-4）自动空格，提交去空格。
+   - **双列卡片、标签与头像（社区）**：双列商品卡底部价格和按钮锁在同一条线（瀑布流除外）；标签只占一行，多出的折成 `+N`；多人头像负间距叠排、加 2px 底色描边，最多露 3 个。
+   - **对话输入框（EP39）**：随内容长高到上限后框内滚动；发送键在原位变成停止键；每个会话单独存草稿，附件也保留；条件不够的发送键置灰并说明还差什么。
+   - **人机验证按风险分级（EP38）**：拖准拼图不等于通过，验证方看拖动轨迹和设备环境；默认无感验证，风险高才弹滑块；失败原地换题，提示不怪用户。
+
 ---
 
 ## 深度参考规范库导航 (References Index)
@@ -83,19 +90,19 @@ tags: [mobile, ios, android, design-system, touch, safe-area, bottom-sheet]
 遇到具体移动端设计决策时，精准查阅 `references/` 目录下的专门手册：
 
 - **视口与物理法则**：[01-mobile-foundations-and-viewport.md](./references/01-mobile-foundations-and-viewport.md)
-  - 画布定义、pt/dp/sp 换算、安全区配方、44/48dp 触控热区、Retina 0.5px 微边框、下沉市场环境现实主义、同心圆角与去 AI 味纯平规范。
+  - 画布定义、pt/dp/sp 换算、安全区配方、44/48dp 触控热区、Retina 0.5px 微边框、下沉市场环境现实主义、同心圆角与去 AI 味纯平规范、亲密性与截断/时间数字格式化（社区）。
 - **跨平台范式对比**：[02-ios-vs-android-design-paradigms.md](./references/02-ios-vs-android-design-paradigms.md)
   - iOS NavigationBar vs Android TopAppBar、大标题模式折叠、FAB 边界、预测性返回手势、内购与支付合规。
 - **导航与手势系统**：[03-mobile-navigation-and-gestures.md](./references/03-mobile-navigation-and-gestures.md)
   - 3-5 槽位 TabBar、分段控制器 vs 横滑 Tab、触控 1:1 跟手零延迟、离手动量衰减、橡皮筋阻尼曲线公式、液态玻璃底栏分层与缩小规则 (EP37)、通讯录索引与小程序胶囊避让 (EP33)。
 - **触控输入与软键盘**：[04-touch-inputs-and-soft-keyboard.md](./references/04-touch-inputs-and-soft-keyboard.md)
-  - 软键盘顶起防遮挡、6 大输入类型精准映射、三种键盘收起行为、单屏表单轻量化、右下角键 enterkeyhint 与验证码防坑 (EP36)、传感器触发防误触阈值 (EP34)。
+  - 软键盘顶起防遮挡、6 大输入类型精准映射、三种键盘收起行为、单屏表单轻量化、右下角键 enterkeyhint 与验证码防坑 (EP36)、传感器触发防误触阈值 (EP34)、滑动验证按风险分级 (EP38)。
 - **浮层系统与底部抽屉**：[05-mobile-overlays-and-bottom-sheet.md](./references/05-mobile-overlays-and-bottom-sheet.md)
   - 底部动作表单 (ActionSheet)、三分屏抽屉 (30%/60%/80%)、Body 滚动穿透彻底锁死、点击穿透防范、长按上下文菜单 (EP33)。
 - **核心页面原型与信息流**：[06-mobile-archetypes-and-feed-lists.md](./references/06-mobile-archetypes-and-feed-lists.md)
-  - 信息流列表下拉刷新与触底加载、虚拟滚动性能、图片 1:1/4:3/16:9 三段式裁切法则、选座真实视角预览 (EP23)、聊天页输入状态提示 (EP33)。
+  - 信息流列表下拉刷新与触底加载、虚拟滚动性能、图片 1:1/4:3/16:9 三段式裁切法则、选座真实视角预览 (EP23)、聊天页输入状态提示 (EP33)、对话输入框长高/停止键/草稿 (EP39)。
 - **踩坑避坑地图与自查清单**：[07-mobile-pitfalls-and-audit-checklist.md](./references/07-mobile-pitfalls-and-audit-checklist.md)
-  - 20 大生产实战踩坑地图、40 项移动端交付硬门禁走查表。
+  - 20 大生产实战踩坑地图、45 项移动端交付硬门禁走查表。
 
 ---
 
